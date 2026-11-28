@@ -31,7 +31,7 @@ scfix() {
 }
 
 piv-ssh() {
-  local provider="$(nix eval --raw 'nixpkgs#opensc')/lib/opensc-pkcs11.so"
+  local provider="$(nix-ls opensc)/lib/opensc-pkcs11.so"
   local sock="$HOME/.ssh/piv-ssh-agent.sock"
 
   # Force restart

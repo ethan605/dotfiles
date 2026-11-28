@@ -87,7 +87,7 @@ let
     pinentry_mac
 
     opensc
-    # openpgp-card-tools
+    openpgp-card-tools
 
     keybase
     openssh

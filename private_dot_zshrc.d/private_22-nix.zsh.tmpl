@@ -27,8 +27,12 @@ nix-gc() {
 }
 
 nix-ls() {
-  local args=$(__nix-args "$@")
-  nix eval --raw "$args"
+  if [[ $# != 1 ]]; then
+    return 1
+  fi
+
+  local hostname="macintosh-{{ .machine_id }}"
+  nix eval --raw "$HOME/.config/nix-darwin#darwinConfigurations.$hostname.pkgs.$1"
 }
 
 nix-search() {
