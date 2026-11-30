@@ -36,3 +36,5 @@ Host github.work
   IdentityFile ~/.ssh/id_ed25519.work         # For break-glass only
 
 {{- end }}
+
+Match originalhost github.work exec "export SSH_AUTH_SOCK=%d/.ssh/piv-ssh-agent.sock; ssh-add -l >/dev/null || SSH_ASKPASS=%d/.local/bin/piv-pinentry SSH_ASKPASS_REQUIRE=force ssh-add -s /run/current-system/sw/lib/opensc-pkcs11.so"

@@ -1,5 +1,4 @@
 # vim:filetype=zsh
-PIV_SSH_SOCKET="$HOME/.ssh/piv-ssh-agent.sock"
 unset SSH_AGENT_PID
 
 if [[ -d "$HOME/.breakglass-gnupg" ]]; then
@@ -22,25 +21,6 @@ fi
 
 export GPG_TTY=$TTY
 
-alias pssh-add="SSH_AUTH_SOCK=$PIV_SSH_SOCKET ssh-add"
-
-oscsa() {
-  local provider="$(nix-ls opensc)/lib/opensc-pkcs11.so"
-
-  # Force restart
-  if [[ $# = 1 && $1 = "--restart" ]]; then
-    launchctl kickstart -k "gui/$(id -u)/org.nixos.piv-ssh-agent"
-  fi
-
-  # Wait until the socket is up and running
-  until [[ -S $PIV_SSH_SOCKET ]]; do sleep 0.5; done
-
-  # No identities added
-  if ! pssh-add -L >/dev/null; then
-    SSH_ASKPASS_REQUIRE=force SSH_ASKPASS="$HOME/.local/bin/piv-pinentry" pssh-add -s "$provider"
-  fi
-}
-
 # Defer `gpg-connect-agent updatestartuptty` to the first prompt (off the critical path).
 __gpg-update-tty() {
   gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
@@ -48,3 +28,14 @@ __gpg-update-tty() {
   unfunction __gpg-update-tty
 }
 add-zsh-hook precmd __gpg-update-tty
+
+scfix() {
+  if ! gpg-connect-agent 'SCD LEARN --keypairinfo' /bye | rg -q "$CARD_ERROR"; then
+    return 0
+  fi
+
+	aid=$(gpg-connect-agent 'SCD SERIALNO' /bye | awk '/^S SERIALNO/ { print substr($3,1,12) }')
+	gpg-connect-agent --hex "SCD APDU 00A4040006${aid}" /bye
+}
+
+alias piv-ssh-add="SSH_AUTH_SOCK=$HOME/.ssh/piv-ssh-agent.sock ssh-add"

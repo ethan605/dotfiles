@@ -12,7 +12,6 @@ alias mason='nvim +Mason'
 alias repl='nvim +Repl'
 alias vremote='nvim --remote-ui --server localhost:45678'
 alias vrestore!='nvim --headless "+Lazy! restore" +qa'
-alias vserve='nvim --headless --listen 127.0.0.1:45678'
 alias vsync='nvim --headless "+Lazy! sync" +MasonUpdate +qa'
 
 vdiff() {
