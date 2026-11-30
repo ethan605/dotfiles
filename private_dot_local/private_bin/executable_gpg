@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+
+CARD_ERROR='ERR 100663404 Card error <SCD>'
+
+if gpg-connect-agent 'SCD LEARN --keypairinfo' /bye | rg -q "$CARD_ERROR"; then
+	aid=$(gpg-connect-agent 'SCD SERIALNO' /bye | awk '/^S SERIALNO/ { print substr($3,1,12) }')
+	gpg-connect-agent --hex "SCD APDU 00A4040006${aid}" /bye >/dev/null
+fi
+
+/run/current-system/sw/bin/gpg "$@"
