@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+set -eu
+
 CARD_ERROR='ERR 100663404 Card error <SCD>'
 
 if gpg-connect-agent 'SCD LEARN --keypairinfo' /bye | rg -q "$CARD_ERROR"; then

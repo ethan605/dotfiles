@@ -1,4 +1,5 @@
 # vim:filetype=zsh
+PIV_SSH_SOCKET="$HOME/.ssh/piv-ssh-agent.sock"
 unset SSH_AGENT_PID
 
 if [[ -d "$HOME/.breakglass-gnupg" ]]; then
@@ -21,9 +22,10 @@ fi
 
 export GPG_TTY=$TTY
 
-piv-ssh() {
+alias pssh-add="SSH_AUTH_SOCK=$PIV_SSH_SOCKET ssh-add"
+
+oscsa() {
   local provider="$(nix-ls opensc)/lib/opensc-pkcs11.so"
-  local sock="$HOME/.ssh/piv-ssh-agent.sock"
 
   # Force restart
   if [[ $# = 1 && $1 = "--restart" ]]; then
@@ -31,14 +33,11 @@ piv-ssh() {
   fi
 
   # Wait until the socket is up and running
-  until [[ -S $sock ]]; do sleep 0.5; done
-
-  # Check if the identities are already added
-  SSH_AUTH_SOCK="$sock" ssh-add -L >/dev/null
+  until [[ -S $PIV_SSH_SOCKET ]]; do sleep 0.5; done
 
   # No identities added
-  if [[ $? != 0 ]]; then
-    SSH_AUTH_SOCK="$sock" ssh-add -s "$provider"
+  if ! pssh-add -L >/dev/null; then
+    SSH_ASKPASS_REQUIRE=force SSH_ASKPASS="$HOME/.local/bin/piv-pinentry" pssh-add -s "$provider"
   fi
 }
 
