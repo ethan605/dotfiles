@@ -7,4 +7,4 @@ if gpg-connect-agent 'SCD LEARN --keypairinfo' /bye | rg -q "$CARD_ERROR"; then
 	gpg-connect-agent --hex "SCD APDU 00A4040006${aid}" /bye >/dev/null
 fi
 
-/run/current-system/sw/bin/gpg "$@"
+exec /run/current-system/sw/bin/gpg "$@"
