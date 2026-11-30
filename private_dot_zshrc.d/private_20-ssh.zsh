@@ -21,15 +21,6 @@ fi
 
 export GPG_TTY=$TTY
 
-scfix() {
-  if gpg --card-status &>/dev/null; then
-    return 0
-  fi
-
-  aid=$(gpg-connect-agent 'scd serialno' /bye | awk '/^S SERIALNO/ { print substr($3,1,12) }')
-  gpg-connect-agent --hex "scd apdu 00A4040006${aid}" /bye
-}
-
 piv-ssh() {
   local provider="$(nix-ls opensc)/lib/opensc-pkcs11.so"
   local sock="$HOME/.ssh/piv-ssh-agent.sock"
