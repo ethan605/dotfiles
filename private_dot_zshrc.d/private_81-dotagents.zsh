@@ -1,23 +1,23 @@
 export OPENCHAMBER_SKIP_LOCAL_SERVER=1
 
 alias dcompose='docker compose'
-alias dagents='docker compose -p dotagents'
-alias dtests='docker compose -p dotagents-tests'
-alias dbnc='dagents build --no-cache'
-alias dexec='dagents exec'
-alias dup='dagents up -d --force-recreate -t0'
-alias ddn='dagents down -t0'
+alias dexec='dcompose exec'
+alias dup='dcompose up -d --force-recreate -t0'
+alias ddn='dcompose down -t0'
 
-dbx() {
-  (
-    set -a
-    source "$HOME/.docker-sandbox-client/.envrc"
-    set +a
+dbnc() {
+  if [[ $# > 0 ]]; then
+    services="$@"
+  else
+    services=$(docker compose config | yq | jq -r '.services | keys[]' | fzf --multi)
+  fi
 
-    docker "$@"
-  )
+  if [[ -z "$services" ]]; then
+    return 1
+  fi
+
+  docker compose build --no-cache "$services"
 }
-compdef dbx=docker
 
 dwd() {
   local container_dir=/home/opencode/data
