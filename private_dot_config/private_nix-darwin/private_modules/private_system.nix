@@ -123,9 +123,6 @@
     activationScripts.postActivation.text = ''
       chsh -s /run/current-system/sw/bin/zsh ${username};
 
-      mkdir -p /run/current-system/sw/lib;
-      ln -sf ${pkgs.opensc}/lib/opensc-pkcs11.so /run/current-system/sw/lib/opensc-pkcs11.so;
-
       # Manually update prefs that are not supported by nix-darwin
       sudo --user=${username} -- defaults write com.apple.AppleMultitouchTrackpad TrackpadFiveFingerPinchGesture -int 0;
       sudo --user=${username} -- defaults write com.apple.AppleMultitouchTrackpad TrackpadHorizScroll -bool true;

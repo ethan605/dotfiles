@@ -179,30 +179,28 @@ in
 
   environment = {
     enableAllTerminfo = true;
+    pathsToLink = [
+      "/include"
+      "/lib"
+    ];
     shells = [ pkgs.zsh ];
-    systemPackages = base ++ devel ++ cli ++ tui ++ gui;
-    variables =
-      let
-        header_paths = builtins.concatStringsSep ":" [
-          "${pkgs.libyaml.dev}/include"
-        ];
+    systemPackages =
+      base
+      ++ devel
+      ++ cli
+      ++ tui
+      ++ gui
+      ++ [
+        pkgs.file.out
+        pkgs.libyaml.out
+        pkgs.libyaml.dev
+        pkgs.pcre2.out
+      ];
 
-        lib_paths = builtins.concatStringsSep ":" [
-          "${pkgs.file}/lib"
-          "${pkgs.libyaml}/lib"
-          "${pkgs.pcre2.out}/lib"
-        ];
-
-        pkg_paths = builtins.concatStringsSep ":" [
-          "${pkgs.libyaml.dev}/lib/pkgconfig"
-        ];
-      in
-      {
-        CPATH = header_paths;
-        DYLD_FALLBACK_LIBRARY_PATH = lib_paths;
-        # DYLD_LIBRARY_PATH = lib_paths; # SIP strips this for protected binaries
-        LIBRARY_PATH = lib_paths;
-        PKG_CONFIG_PATH = pkg_paths;
-      };
+    variables = {
+      CPATH = "/run/current-system/sw/include";
+      LIBRARY_PATH = "/run/current-system/sw/lib";
+      PKG_CONFIG_PATH = "/run/current-system/sw/lib/pkgconfig";
+    };
   };
 }
