@@ -7,16 +7,10 @@ alias ddn='dcompose down -t0'
 
 dbnc() {
   if [[ $# > 0 ]]; then
-    services="$@"
+    docker compose build --no-cache "$@"
   else
-    services=$(docker compose config | yq | jq -r '.services | keys[]' | fzf --multi)
+    docker compose config | yq | jq -r '.services | keys[]' | fzf --multi | xargs docker compose build --no-cache
   fi
-
-  if [[ -z "$services" ]]; then
-    return 1
-  fi
-
-  docker compose build --no-cache "$services"
 }
 
 dwd() {
