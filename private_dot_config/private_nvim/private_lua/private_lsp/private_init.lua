@@ -24,7 +24,8 @@ vim.lsp.config.solargraph = require("lsp.solargraph")
 vim.lsp.config.sqls = require("lsp.sqls")
 vim.lsp.config.tailwindcss = require("lsp.tailwindcss")
 vim.lsp.config.terraformls = require("lsp.terraformls")
-vim.lsp.config.tsls = require("lsp.tsls")
+-- vim.lsp.config.tsls = require("lsp.tsls")
+vim.lsp.config.vtsls = require("lsp.vtsls")
 vim.lsp.config.vimls = require("lsp.vimls")
 vim.lsp.config.yamlls = require("lsp.yamlls")
 
@@ -57,7 +58,8 @@ vim.lsp.enable({
   -- "sqls", -- temp
   "tailwindcss",
   "terraformls",
-  "tsls",
+  -- "tsls",
+  "vtsls",
   "vimls",
   "yamlls",
 
