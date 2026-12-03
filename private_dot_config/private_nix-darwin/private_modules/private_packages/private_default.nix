@@ -148,7 +148,7 @@ in
     promptInit = "";
   };
 
-  # Homebrew for GUI apps
+  # Homebrew for GUI aps
   homebrew = {
     enable = true;
 
@@ -197,10 +197,18 @@ in
         pkgs.pcre2.out
       ];
 
-    variables = {
-      CPATH = "/run/current-system/sw/include";
-      LIBRARY_PATH = "/run/current-system/sw/lib";
-      PKG_CONFIG_PATH = "/run/current-system/sw/lib/pkgconfig";
-    };
+    variables =
+      let
+        root = "/run/current-system/sw";
+        header_paths = "${root}/include";
+        lib_paths = "${root}/lib";
+      in
+      {
+        CPATH = header_paths;
+        DYLD_FALLBACK_LIBRARY_PATH = lib_paths;
+        # DYLD_LIBRARY_PATH = lib_paths; # SIP strips this for protected binaries
+        LIBRARY_PATH = lib_paths;
+        PKG_CONFIG_PATH = "${header_paths}/pkgconfig";
+      };
   };
 }
