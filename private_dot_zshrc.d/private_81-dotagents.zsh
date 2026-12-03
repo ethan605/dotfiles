@@ -1,16 +1,20 @@
 export OPENCHAMBER_SKIP_LOCAL_SERVER=1
 
-alias dcompose='docker compose'
+alias dcompose='docker compose --env-file=versions.env'
 alias dexec='dcompose exec'
 alias dup='dcompose up -d --force-recreate -t0'
 alias ddn='dcompose down -t0'
 
 dbnc() {
   if [[ $# > 0 ]]; then
-    docker compose build --no-cache "$@"
+    dcompose build --no-cache "$@"
   else
-    docker compose config | yq | jq -r '.services | keys[]' | fzf --multi | xargs docker compose build --no-cache
+    dcompose config | yq | jq -r '.services | keys[]' | fzf --multi | xargs docker compose --env-file=versions.env build --no-cache
   fi
+}
+
+dpull() {
+  parallel docker pull ::: ubuntu:{rolling,24.04} alpine:{edge,3.24}
 }
 
 dwd() {
