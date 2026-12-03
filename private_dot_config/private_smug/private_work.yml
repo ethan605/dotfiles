@@ -1,14 +1,14 @@
 session: ω
-root: ~/work/neo4j-cloud
+root: ~/work
 windows:
   - name: devbox
-    root: ""
+    root: aura-devenv-mcp
     layout: main-vertical
 
   - name: worktrees
-    root: ""
+    root: neo4j-cloud
     layout: main-vertical
 
   - name: tools
-    root: ""
+    root: neo4j-cloud
     layout: main-vertical
