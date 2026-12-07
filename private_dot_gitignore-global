@@ -7,6 +7,7 @@
 junit.xml
 mise.toml
 mise.lock
+mise/.mise/locks/
 
 # OpenCode
 .ignore
