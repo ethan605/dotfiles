@@ -22,7 +22,7 @@
   "rust-analyzer": "2026-11-30",
   "shellcheck": "v0.11.0",
   "shfmt": "v3.15.0",
-  "sqlfluff": "4.5.0",
+  "sqlfluff": "4.6.0",
   "sqls": "v0.2.48",
   "stylua": "v2.6.0",
   "tailwindcss-language-server": "0.16.0",
