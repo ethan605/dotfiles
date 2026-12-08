@@ -16,7 +16,7 @@
   "lua-language-server": "3.19.2",
   "nginx-language-server": "0.9.0",
   "nixpkgs-fmt": "1.3.0",
-  "prettier": "3.10.1",
+  "prettier": "3.10.2",
   "pyright": "1.1.414",
   "ruff": "0.17.6",
   "rust-analyzer": "2026-11-30",

@@ -36,9 +36,9 @@ dwd() {
   local workdir=${${pwd}/${host_dir}/${container_dir}}
 
   if [[ $# < 1 ]]; then
-    dexec -w "$workdir" "opencode-$variant" /bin/bash
+    docker compose -p dotagents exec -w "$workdir" "opencode-$variant" /bin/bash
   else
-    dexec -w "$workdir" "opencode-$variant" "$@"
+    docker compose -p dotagents exec -w "$workdir" "opencode-$variant" "$@"
   fi
 }
 
