@@ -158,10 +158,6 @@ in
       upgrade = true;
     };
 
-    brews = [
-      "qemu"
-    ];
-
     casks = [
       "airflow"
       "contexts"
