@@ -30,7 +30,7 @@ __gpg-update-tty() {
 add-zsh-hook precmd __gpg-update-tty
 
 scfix() {
-  if ! gpg-connect-agent 'SCD LEARN --keypairinfo' /bye | rg -q "$CARD_ERROR"; then
+  if ! gpg-connect-agent 'SCD LEARN --keypairinfo' /bye | rg -q 'ERR 100663404 Card error <SCD>'; then
     return 0
   fi
 
