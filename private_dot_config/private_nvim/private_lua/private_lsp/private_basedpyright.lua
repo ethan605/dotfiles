@@ -3,12 +3,13 @@ return {
   cmd = { "basedpyright-langserver", "--stdio" },
   filetypes = { "python" },
   root_markers = {
-    "pyproject.toml",
     ".venv",
-    "setup.py",
-    "setup.cfg",
+    "pyproject.toml",
+    "pyrightconfig.json",
     "requirements.txt",
     "Pipfile",
+    "setup.cfg",
+    "setup.py",
   },
   settings = {
     pyright = {
