@@ -5,7 +5,7 @@
   "codesnap.nvim": { "branch": "main", "commit": "207907f3eea4c9d695d48a6baf906e530e09972d" },
   "csvview.nvim": { "branch": "main", "commit": "41b68cfa41ba587cce9dba48c047f4ca0befa02d" },
   "dashboard-nvim": { "branch": "master", "commit": "f787e3462c2ee2b6117b17c1aa4ddf66cb6f57fe" },
-  "diffview.nvim": { "branch": "main", "commit": "29fa8798d04d4d646e42da7c6cb891bab55e5c89" },
+  "diffview.nvim": { "branch": "main", "commit": "8d2a7b28a38e91fea163e27da7dc2fd885e708ff" },
   "fidget.nvim": { "branch": "main", "commit": "9e0201673e08e997e7cf52afca5565c70bd117f3" },
   "fzf-lua": { "branch": "main", "commit": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf" },
   "gitlinker.nvim": { "branch": "master", "commit": "78a0d32230b964e10326dde6140f24bd258974f5" },
