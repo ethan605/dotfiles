@@ -46,7 +46,8 @@
             "/Applications/Nix Apps/Ghostty.app"
             dock-spacer
             "/Applications/Google Chrome.app"
-            "${home-dir}/Applications/Home Manager Apps/Firefox.app"
+            "/Applications/Firefox.app"
+            # "${home-dir}/Applications/Home Manager Apps/Firefox.app"
             # "${pkgs.firefox}/Applications/Firefox.app"
             dock-spacer
             "/Applications/OpenChamber.app"

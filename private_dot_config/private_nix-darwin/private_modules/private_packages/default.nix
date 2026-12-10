@@ -161,6 +161,7 @@ in
     casks = [
       "airflow"
       "contexts"
+      "firefox"
       "grammarly-desktop"
       "homerow"
       "karabiner-elements" # can't use services.karabiner-elements
