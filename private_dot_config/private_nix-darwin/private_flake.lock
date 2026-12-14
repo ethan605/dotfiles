@@ -170,22 +170,6 @@
         "type": "github"
       }
     },
-    "mise-20261202": {
-      "locked": {
-        "lastModified": 1796838504,
-        "narHash": "sha256-Z47Pzw6DIz8rBlQK1YRK0O4LQnFz+U1k9OwLUN6lOtA=",
-        "owner": "joshuata",
-        "repo": "nixpkgs",
-        "rev": "cec174c50c187986d64d66d2196c57134f03ee1c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "joshuata",
-        "ref": "mise-2026.12.2",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nix": {
       "inputs": {
         "bdwgc": "bdwgc",
@@ -322,31 +306,13 @@
         "type": "github"
       }
     },
-    "orbstack-225": {
-      "locked": {
-        "lastModified": 1793140288,
-        "narHash": "sha256-ROA6RteCRyZRzY8nuHc+tNBopk5sYfGmUE50kibf2gE=",
-        "owner": "deejayem",
-        "repo": "nixpkgs",
-        "rev": "607e28fd6820e283db50853eeacf31fa6f30a9f5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "deejayem",
-        "ref": "orbstack-225",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "determinate": "determinate",
         "home-manager": "home-manager",
-        "mise-20261202": "mise-20261202",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_3",
-        "orbstack-225": "orbstack-225"
+        "nixpkgs": "nixpkgs_3"
       }
     }
   },

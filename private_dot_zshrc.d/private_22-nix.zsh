@@ -3,6 +3,10 @@ alias nix-stat='sudo darwin-rebuild --list-generations'
 alias nix-switch='sudo darwin-rebuild switch --flake $HOME/.config/nix-darwin'
 alias nix-update='nix flake update --flake $HOME/.config/nix-darwin'
 
+__machine-id() {
+  ioreg -l | rg IOPlatformSerialNumber | tr -d '|"=' | awk '{ print $2 }'
+}
+
 __nix-args() {
   if [[ $# == 1 ]]; then
     echo "nixpkgs#$1"
@@ -31,7 +35,7 @@ nix-ls() {
     return 1
   fi
 
-  local hostname="macintosh-{{ .machine_id }}"
+  local hostname="macintosh-$(__machine-id)"
   nix eval --raw "$HOME/.config/nix-darwin#darwinConfigurations.$hostname.pkgs.$1"
 }
 

@@ -1,23 +1,22 @@
 { inputs, system, ... }:
 
 let
-  # https://github.com/NixOS/nixpkgs/pull/599762
-  mise-20261202 = import inputs.mise-20261202 { inherit system; };
-
-  # https://github.com/NixOS/nixpkgs/pull/579823
-  orbstack-225 = import inputs.orbstack-225 {
-    inherit system;
-    config.allowUnfree = true;
-  };
+  _nixpkgs = import inputs.nixpkgs { inherit system; };
 in
 {
   nixpkgs.overlays = [
     (_final: prev: {
       # Overriden packages (due to instabilities, bugs, etc.)
-      mise = mise-20261202.mise;
-      orbstack = orbstack-225.orbstack;
+      orbstack = prev.orbstack.overrideAttrs {
+        version = "2.2.5-21124";
+        src = prev.fetchurl {
+          url = "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.2.5_21124_arm64.dmg";
+          hash = "sha256-8riH0moh4KEhR+sAUpd4J5Syb0Yfd8a5zftX9XatXm0=";
+        };
+      };
 
       # Self-host packages
+      mise = prev.callPackage ./modules/packages/mise.nix { };
       minimal-functional-fox = prev.callPackage ./modules/packages/minimal-functional-fox.nix { };
       self-host-fonts = prev.callPackage ./modules/packages/self-host-fonts.nix { };
     })
