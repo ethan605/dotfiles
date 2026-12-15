@@ -7,15 +7,21 @@ __machine-id() {
 }
 
 __nix-args() {
-  if [[ $# == 1 ]]; then
-    echo "nixpkgs#$1"
-  else
-    echo "nixpkgs/$1#$2"
+  if [[ $# != 1 ]]; then
+    return 1
   fi
+
+  local hostname="macintosh-$(__machine-id)"
+  echo "$HOME/.config/nix-darwin#darwinConfigurations.$hostname.pkgs.$1"
 }
 
 nix-bld() {
   local args=$(__nix-args "$@")
+
+  if [[ -z $args ]]; then
+    return 1
+  fi
+
   sudo nix build --repair "$args"
 }
 
@@ -30,12 +36,13 @@ nix-gc() {
 }
 
 nix-ls() {
-  if [[ $# != 1 ]]; then
+  local args=$(__nix-args "$@")
+
+  if [[ -z $args ]]; then
     return 1
   fi
 
-  local hostname="macintosh-$(__machine-id)"
-  nix eval --raw "$HOME/.config/nix-darwin#darwinConfigurations.$hostname.pkgs.$1"
+  nix eval --raw "$args"
 }
 
 nix-search() {
