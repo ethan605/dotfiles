@@ -12,11 +12,9 @@ Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.
 
 Host nucbian
   Hostname 192.168.1.172
-  User sysop
   ControlMaster no
   ControlPath none
   StrictHostKeyChecking yes
-  IdentitiesOnly yes
   IdentityFile ~/.ssh/id_ed25519
   IdentityFile ~/.ssh/id_ecdsa.token2
   IdentityFile ~/.ssh/id_ecdsa.yubikey
