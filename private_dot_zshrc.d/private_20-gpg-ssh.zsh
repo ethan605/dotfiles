@@ -38,4 +38,33 @@ scfix() {
 	gpg-connect-agent --hex "SCD APDU 00A4040006${aid}" /bye
 }
 
+nucsh() {
+  local auth_sock="$SSH_AUTH_SOCK" forward_agent=no args=()
+
+	while (("$#")); do
+		case "$1" in
+		--piv)
+      auth_sock="$HOME/.ssh/piv-ssh-agent.sock"
+			shift
+			;;
+		--forward)
+			forward_agent=yes
+			shift
+			;;
+		*) # preserve positional args
+			args+=("$1")
+			shift
+			;;
+		esac
+	done
+
+  if [[ "${#args[@]}" != 1 ]]; then
+    echo "expecting user"
+    return 1
+  fi
+
+  TERM=xterm-256color SSH_AUTH_SOCK="$auth_sock" ssh -o ForwardAgent="$forward_agent" "${args}@nucbian"
+}
+
+alias piv-ssh="SSH_AUTH_SOCK=$HOME/.ssh/piv-ssh-agent.sock ssh"
 alias piv-ssh-add="SSH_AUTH_SOCK=$HOME/.ssh/piv-ssh-agent.sock ssh-add"
