@@ -16,6 +16,10 @@ Host nucbian
   ControlMaster no
   ControlPath none
   StrictHostKeyChecking yes
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/id_ed25519
+  IdentityFile ~/.ssh/id_ecdsa.token2
+  IdentityFile ~/.ssh/id_ecdsa.yubikey
 
 Host *
   AddKeysToAgent yes

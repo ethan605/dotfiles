@@ -7,7 +7,7 @@ misc
 # <<< Obsolete configs - keep for future reference only
 
 .Brewfile
-.claude/settings.json
+.config/flameshot
 .config/kitty
 .config/ncmpcpp
 .local/bin/ibus-engines
