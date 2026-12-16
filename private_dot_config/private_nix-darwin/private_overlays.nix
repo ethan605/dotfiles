@@ -9,14 +9,14 @@ in
       # Overriden packages (due to instabilities, bugs, etc.)
       mise = prev.mise.overrideAttrs (
         finalAttrs: _: {
-          version = "2026.12.7";
+          version = "2026.12.9";
           src = prev.fetchFromGitHub {
             owner = "jdx";
             repo = "mise";
             tag = "v${finalAttrs.version}";
-            hash = "sha256-8g2nA7dwUeSMsNieGF4nK7xGkWUr+/W87OS6GUowywE=";
+            hash = "sha256-uLh6MiC+ebL5haPahey5PmS9x+9aG3n4D/q5UUmgo2s=";
           };
-          cargoHash = "sha256-8UUc+PhkpYFlM5KDQ6nCePkENkIMVtdsflNq4Btu6rY=";
+          cargoHash = "sha256-hVeYn4K+2Xu+8PV8p48cbZUD0AgkXHzBZPpLJnLJdyQ=";
         }
       );
       orbstack = prev.orbstack.overrideAttrs {
