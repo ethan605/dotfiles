@@ -7,18 +7,6 @@ in
   nixpkgs.overlays = [
     (_final: prev: {
       # Overriden packages (due to instabilities, bugs, etc.)
-      mise = prev.mise.overrideAttrs (
-        finalAttrs: _: {
-          version = "2026.12.9";
-          src = prev.fetchFromGitHub {
-            owner = "jdx";
-            repo = "mise";
-            tag = "v${finalAttrs.version}";
-            hash = "sha256-uLh6MiC+ebL5haPahey5PmS9x+9aG3n4D/q5UUmgo2s=";
-          };
-          cargoHash = "sha256-hVeYn4K+2Xu+8PV8p48cbZUD0AgkXHzBZPpLJnLJdyQ=";
-        }
-      );
       orbstack = prev.orbstack.overrideAttrs {
         version = "2.2.5-21124";
         src = prev.fetchurl {
@@ -28,6 +16,7 @@ in
       };
 
       # Self-host packages
+      mise = prev.callPackage ./modules/packages/mise.nix { };
       minimal-functional-fox = prev.callPackage ./modules/packages/minimal-functional-fox.nix { };
       self-host-fonts = prev.callPackage ./modules/packages/self-host-fonts.nix { };
     })
