@@ -39,7 +39,7 @@ scfix() {
 }
 
 nucsh() {
-  local auth_sock="$SSH_AUTH_SOCK" forward_agent=no args=()
+  local auth_sock="$SSH_AUTH_SOCK" forward_agent=no user= args=()
 
 	while (("$#")); do
 		case "$1" in
@@ -52,18 +52,22 @@ nucsh() {
 			shift
 			;;
 		*) # preserve positional args
-			args+=("$1")
+      if [[ -z $user ]]; then
+        user="$1"
+      else
+        args+=("$1")
+      fi
 			shift
 			;;
 		esac
 	done
 
-  if [[ "${#args[@]}" != 1 ]]; then
+  if [[ -z $user ]]; then
     echo "expecting user"
     return 1
   fi
 
-  TERM=xterm-256color SSH_AUTH_SOCK="$auth_sock" ssh -o ForwardAgent="$forward_agent" "${args}@nucbian"
+  TERM=xterm-256color SSH_AUTH_SOCK="$auth_sock" ssh -o ForwardAgent="$forward_agent" "${user}@nucbian" "${args[@]}"
 }
 
 alias piv-ssh="SSH_AUTH_SOCK=$HOME/.ssh/piv-ssh-agent.sock ssh"
