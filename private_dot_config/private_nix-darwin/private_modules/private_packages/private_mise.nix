@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.10";
+  version = "2026.12.11";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YO8HjON9uVeQ0ZbVgqPq+Ljok1dhs8InHGG2gPH5KQo=";
+    hash = "sha256-mzahR/x1oHLgS2k4X9Yl2rl/zRTATHyyeA7ktyeyE5U=";
   };
 
-  cargoHash = "sha256-yVz9V3UdNhmG/xNcZX1WsubrK+iXej/LC2uiwwneM7c=";
+  cargoHash = "sha256-aFpz/AmpqcYSfHTjTH849XZ5qh6+QI814TJM2W3pmE0=";
 
   nativeBuildInputs = [
     cmake
@@ -167,32 +167,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # shell out to macOS system binaries that the darwin sandbox refuses to exec
-    "--skip"
-    "system::defaults::tests::test_status_missing_keys_are_unset"
-    "--skip"
-    "file::tests::extraction::test_extract_archive_folds_appledouble_sidecars_into_their_files"
-    "--skip"
-    "file::tests::extraction::test_extract_archive_folds_appledouble_sidecars_when_stripping"
-    # need a running cfprefsd
-    "--skip"
-    "system::defaults::tests::test_dock_apps_native_round_trip"
-    "--skip"
-    "system::defaults::tests::test_host_scopes_are_independent"
-    "--skip"
-    "system::defaults::tests::test_host_uuid_names_core_foundation_byhost_files"
-    "--skip"
-    "system::defaults::tests::test_nested_value_round_trip"
-    "--skip"
-    "system::defaults::tests::test_patch_native_round_trip_and_preflight"
-    "--skip"
-    "system::defaults::tests::test_sandboxed_round_trip_writes_container"
-    # sandbox-exec is unavailable in the sandbox
-    "--skip"
-    "sandbox::macos::tests::"
-    "--skip"
-    "cmd::tests::test_macos_sandbox_preserves_piped_stdin"
-    # failed tests
     "--skip"
     "cmd::tests::a_command_does_not_share_the_record_of_an_earlier_one_under_its_pid"
     "--skip"
@@ -207,6 +181,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "cmd::tests::finds_what_a_command_sharing_our_process_group_started"
     "--skip"
     "cmd::tests::only_the_recorded_processes_are_killed_once_a_pid_is_taken_over"
+    "--skip"
+    "cmd::tests::test_macos_sandbox_preserves_piped_stdin"
+    "--skip"
+    "sandbox::macos::tests::test_allow_read_executes_shell_without_reading_siblings"
+    "--skip"
+    "sandbox::macos::tests::test_ancestor_metadata_does_not_expose_directory_contents"
+    "--skip"
+    "sandbox::macos::tests::test_ancestor_metadata_lets_a_nested_path_resolve"
+    "--skip"
+    "sandbox::macos::tests::test_deny_process_at_runtime"
+    "--skip"
+    "sandbox::macos::tests::test_metadata_reaches_an_allow_listed_path_through_its_symlink"
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     # fake hdiutil scripts use /bin/bash, which the Linux sandbox does not provide
