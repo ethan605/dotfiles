@@ -14,6 +14,7 @@
 
   nix-homebrew = {
     enable = true;
+    enableZshIntegration = false;
     user = username;
   };
 

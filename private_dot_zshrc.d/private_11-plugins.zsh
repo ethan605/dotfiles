@@ -32,15 +32,6 @@ __load-zim() {
     rm -rf $XDG_CACHE_HOME/zsh/*.zsh* >/dev/null'
 }
 
-__autocmp-gcloud() {
-  local gcloud_dir=$(mise where gcloud 2>/dev/null)
-
-  if [[ -d $gcloud_dir ]]; then
-    source "$gcloud_dir/completion.zsh.inc"
-    source "$gcloud_dir/path.zsh.inc"
-  fi
-}
-
 __autocmp-gh() {
   if (( ${+commands[gh]} )); then
     if [[ ! $_zcache/gh.zsh -nt ${commands[gh]} ]]; then
@@ -148,6 +139,8 @@ __autocmp-zoxide() {
 
 __configure-aliases() {
   if (( ${+commands[eza]} )); then
+    export EZA_COLORS='da=1;34:gm=1;34:Su=1;34'
+
     alias ls='eza --group-directories-first --color=always --git --all'
     alias l='ls --long --icons=always --header'
     alias l1='ls --oneline'
@@ -168,7 +161,6 @@ __configure-aliases() {
 
 __load-mise
 __load-zim
-# __autocmp-gcloud
 __autocmp-gh
 __autocmp-gt
 __autocmp-helm

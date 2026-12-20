@@ -3,7 +3,6 @@
 zmodule archive
 zmodule direnv
 zmodule environment
-zmodule exa
 zmodule fzf
 zmodule utility
 
@@ -20,5 +19,4 @@ zmodule zsh-users/zsh-syntax-highlighting
 zmodule ethan605/fzfsh
 zmodule joke/zim-chezmoi
 zmodule joke/zim-starship
-zmodule kiesman99/zim-zoxide
 zmodule pXius/zim-gcloud
