@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.13";
+  version = "2026.12.14";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uuCPHxf+m+LwM3zZOfQEIJCInz/UnU8VwcnGAhizEQU=";
+    hash = "sha256-zBmhRDnpW9X7lkArPlDBb3zQTD6j+UNNiajjQoatVpU=";
   };
 
-  cargoHash = "sha256-YyApOow3B0RnS2h1EBiHKbgeVN4U+WnYA/epDEB9Duo=";
+  cargoHash = "sha256-cDW2pkkfT/jGCIxgpEv+yxN3Jw5uNi+rZuAkxKRW1Ts=";
 
   nativeBuildInputs = [
     cmake
