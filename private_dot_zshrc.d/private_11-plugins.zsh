@@ -5,6 +5,8 @@ _zcache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 
 __load-mise() {
   if (( ${+commands[mise]} )); then
+    export MISE_PACKSLIP_COMPINIT=false
+
     if [[ ! $_zcache/mise.zsh -nt ${commands[mise]} ]]; then
       mise activate zsh >| "$_zcache/mise.zsh"
       zcompile -R "$_zcache/mise.zsh" 2>/dev/null
