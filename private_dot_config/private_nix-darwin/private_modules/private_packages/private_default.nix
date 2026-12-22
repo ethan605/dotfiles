@@ -52,6 +52,7 @@ let
     with pkgs;
     [
       cppcheck
+      dpkg # for nucbian
       ffmpeg
       httpie
       hyperfine
