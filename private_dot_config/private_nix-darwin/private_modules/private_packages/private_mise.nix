@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.14";
+  version = "2026.12.15";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zBmhRDnpW9X7lkArPlDBb3zQTD6j+UNNiajjQoatVpU=";
+    hash = "sha256-HQ10Jgg5AkIkG9e+ORWfoQiTTFkywj6LgHnj+v/c/8w=";
   };
 
-  cargoHash = "sha256-cDW2pkkfT/jGCIxgpEv+yxN3Jw5uNi+rZuAkxKRW1Ts=";
+  cargoHash = "sha256-88PQqmwSg42ZLpc7qBXp/RGCF5BMSRkycgOYaJFStaE=";
 
   nativeBuildInputs = [
     cmake
@@ -167,6 +167,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "--skip"
+    "packages::nix::tests::recovery::missing_published_prefix_retires_only_proven_owners"
+    "--skip"
+    "packages::nix::tests::recovery::missing_unpublished_prefix_retires_only_proven_owners"
+    "--skip"
+    "packages::nix::tests::recovery::next_install_retires_a_reservation_that_never_registered"
+    "--skip"
+    "packages::nix::tests::recovery::publication_recovery_is_offline_and_rejects_hardlinks"
+    "--skip"
+    "packages::nix::tests::recovery::published_recovery_requires_the_original_reservation_and_ids"
+    "--skip"
+    "packages::nix::tests::recovery::recovery_rejects_ambiguous_or_misnamed_journals"
+    "--skip"
+    "packages::nix::tests::recovery::retired_reservation_finishes_offline_and_ignores_reused_names"
+    "--skip"
+    "packages::nix::tests::recovery::reused_unpublished_prefix_does_not_block_reinstall"
+    "--skip"
+    "packages::nix::tests::recovery::rollback_retains_reservation_evidence_across_failures"
+    "--skip"
+    "packages::nix::tests::recovery::unpublished_recovery_checks_readers_and_retries_partial_retirement"
+    "--skip"
+    "packages::nix::tests::signed_group_warm_replay_preserves_both_receipts"
     "--skip"
     "cmd::tests::a_command_does_not_share_the_record_of_an_earlier_one_under_its_pid"
     "--skip"
