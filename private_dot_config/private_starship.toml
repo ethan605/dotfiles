@@ -108,6 +108,7 @@ vicmd_symbol = "[ε](bold purple)"
 
 # Custom
 [custom.proxy]
+disabled = true
 command = 'echo $HTTPS_PROXY | sed "s/http\:\/\///gi;s/\/$//gi"'
 when = 'test "$HTTPS_PROXY" != ""'
 format = " [$symbol$output]($style)"
