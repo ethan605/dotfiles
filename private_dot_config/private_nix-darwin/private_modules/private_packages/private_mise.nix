@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.15";
+  version = "2026.12.16";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HQ10Jgg5AkIkG9e+ORWfoQiTTFkywj6LgHnj+v/c/8w=";
+    hash = "sha256-y70W2a5ivXA+7+8tnHTsIngDijVsiyc7zeACR4Q1rVw=";
   };
 
-  cargoHash = "sha256-88PQqmwSg42ZLpc7qBXp/RGCF5BMSRkycgOYaJFStaE=";
+  cargoHash = "sha256-bthArw7uEBswBODHHtWHCbP+XW+VdoDjviE4ljK+kHQ=";
 
   nativeBuildInputs = [
     cmake
@@ -167,54 +167,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    "--skip"
-    "packages::nix::tests::recovery::missing_published_prefix_retires_only_proven_owners"
-    "--skip"
-    "packages::nix::tests::recovery::missing_unpublished_prefix_retires_only_proven_owners"
-    "--skip"
-    "packages::nix::tests::recovery::next_install_retires_a_reservation_that_never_registered"
-    "--skip"
-    "packages::nix::tests::recovery::publication_recovery_is_offline_and_rejects_hardlinks"
-    "--skip"
-    "packages::nix::tests::recovery::published_recovery_requires_the_original_reservation_and_ids"
-    "--skip"
-    "packages::nix::tests::recovery::recovery_rejects_ambiguous_or_misnamed_journals"
-    "--skip"
-    "packages::nix::tests::recovery::retired_reservation_finishes_offline_and_ignores_reused_names"
-    "--skip"
-    "packages::nix::tests::recovery::reused_unpublished_prefix_does_not_block_reinstall"
-    "--skip"
-    "packages::nix::tests::recovery::rollback_retains_reservation_evidence_across_failures"
-    "--skip"
-    "packages::nix::tests::recovery::unpublished_recovery_checks_readers_and_retries_partial_retirement"
-    "--skip"
-    "packages::nix::tests::signed_group_warm_replay_preserves_both_receipts"
-    "--skip"
-    "cmd::tests::a_command_does_not_share_the_record_of_an_earlier_one_under_its_pid"
-    "--skip"
-    "cmd::tests::a_leftover_record_signals_what_it_lists_and_not_its_pid"
-    "--skip"
-    "cmd::tests::a_reaped_command_is_not_signalled_by_its_pid"
-    "--skip"
-    "cmd::tests::a_record_is_kept_while_something_in_it_is_still_running"
-    "--skip"
-    "cmd::tests::a_timed_out_hash_command_takes_its_process_group_with_it"
-    "--skip"
-    "cmd::tests::finds_what_a_command_sharing_our_process_group_started"
-    "--skip"
-    "cmd::tests::only_the_recorded_processes_are_killed_once_a_pid_is_taken_over"
-    "--skip"
-    "cmd::tests::test_macos_sandbox_preserves_piped_stdin"
-    "--skip"
-    "sandbox::macos::tests::test_allow_read_executes_shell_without_reading_siblings"
-    "--skip"
-    "sandbox::macos::tests::test_ancestor_metadata_does_not_expose_directory_contents"
-    "--skip"
-    "sandbox::macos::tests::test_ancestor_metadata_lets_a_nested_path_resolve"
-    "--skip"
-    "sandbox::macos::tests::test_deny_process_at_runtime"
-    "--skip"
-    "sandbox::macos::tests::test_metadata_reaches_an_allow_listed_path_through_its_symlink"
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     # fake hdiutil scripts use /bin/bash, which the Linux sandbox does not provide
