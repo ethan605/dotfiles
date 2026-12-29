@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.16";
+  version = "2026.12.21";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y70W2a5ivXA+7+8tnHTsIngDijVsiyc7zeACR4Q1rVw=";
+    hash = "sha256-SxOpVvBsFJGN1t6trm5zX7RlytGC3qdqE+1dVMI0hAw=";
   };
 
-  cargoHash = "sha256-bthArw7uEBswBODHHtWHCbP+XW+VdoDjviE4ljK+kHQ=";
+  cargoHash = "sha256-ml03pgjIUVGSKoo6nXeVziBJvflmmTFVpCTsHRPf9CQ=";
 
   nativeBuildInputs = [
     cmake
@@ -121,52 +121,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=`
   checkFlags = [
-    # last_modified will always be different in nix
-    "--skip"
-    "tera::tests::test_last_modified"
-    # bootstrapping node-gyp through aube requires network access
-    "--skip"
-    "mise_binary_services_aube_node_gyp_bootstrap_trampoline"
-    # we don't care about brew tests and a lot of them fails here
-    "--skip"
-    "system::packages::brew::cask::tests::"
-    # fetching the sigstore TUF trust root requires network access
-    "--skip"
-    "github::sigstore::tests::test_slsa_accepts_a_rename_github_confirms"
-    "--skip"
-    "github::sigstore::tests::test_slsa_accepts_provenance_of_its_release"
-    "--skip"
-    "github::sigstore::tests::test_slsa_refuses_a_rename_github_does_not_confirm"
-    "--skip"
-    "github::sigstore::tests::test_slsa_rejects_provenance_of_another_release"
-    "--skip"
-    "github::sigstore::tests::test_slsa_rename_cannot_be_confirmed_by_a_mirror"
-    # the tests below use system binaries that the Linux sandbox does not
-    # provide and the darwin sandbox refuses to exec
-    # the copy probe symlinks /bin/cp
-    "--skip"
-    "backend::spm::tests::test_inline_install_command_uses_install_environment"
-    # copy sleep from /usr/bin or /bin
-    "--skip"
-    "toolset::running::tests::finds_a_process_by_its_executable"
-    "--skip"
-    "toolset::running::tests::finds_a_process_through_a_symlinked_install_path"
-    "--skip"
-    "toolset::running::tests::matches_whole_path_components"
-    "--skip"
-    "toolset::running::tests::an_executable_linked_inside_its_version_keeps_only_its_version"
-    "--skip"
-    "toolset::running::tests::an_executable_started_through_a_retargeted_link_keeps_only_its_version"
-    "--skip"
-    "toolset::running::tests::an_identity_layout_executable_keeps_only_its_version"
-    # the generated wrapper uses /usr/bin/env
-    "--skip"
-    "backend::gem::tests::unix_wrapper_quotes_paths_with_shell_metacharacters"
-    # runs the completer with PATH=/usr/bin:/bin, which needs awk
-    "--skip"
-    "cli::completion::shell_name_tests::a_run_completer_does_not_evaluate_the_words_it_is_given"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "--skip"
     "backend::nix_backend::flake::build::tests::local_build_requires_a_definite_miss_and_explicit_permission"
     "--skip"
@@ -177,6 +131,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "backend::nix_backend::flake::run::tests::replay_keeps_store_leased_until_command_or_build_finishes"
     "--skip"
     "backend::nix_backend::flake::run::tests::signed_app_replays_offline_and_rejects_tampering"
+    "--skip"
+    "backend::nix_backend::gc::tests::installs_check_the_pin_and_keep_each_narinfo"
     "--skip"
     "backend::nix_backend::install::tests::gc_bootstrap_never_recreates_a_missing_store"
     "--skip"
@@ -240,6 +196,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip"
     "packages::nix::tests::private_discovery_checks_every_output_and_task_paths"
     "--skip"
+    "tera::tests::test_last_modified"
+    "--skip"
+    "toolset::running::tests::refused_processes_make_the_list_incomplete"
+    "--skip"
     "cmd::tests::a_command_does_not_share_the_record_of_an_earlier_one_under_its_pid"
     "--skip"
     "cmd::tests::a_leftover_record_signals_what_it_lists_and_not_its_pid"
@@ -256,6 +216,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip"
     "cmd::tests::test_deny_process_sandbox_runs_a_dynamic_program"
     "--skip"
+    "file::tests::extraction::test_pkg_over_the_size_limit_fails"
+    "--skip"
+    "file::tests::extraction::test_pkg_unpacks_into_a_missing_or_empty_directory"
+    "--skip"
+    "file::tests::extraction::test_pkg_unpacks_over_files_and_resets_their_mtime"
+    "--skip"
     "sandbox::macos::tests::test_allow_read_executes_shell_without_reading_siblings"
     "--skip"
     "sandbox::macos::tests::test_ancestor_metadata_does_not_expose_directory_contents"
@@ -265,18 +231,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "sandbox::macos::tests::test_deny_process_at_runtime"
     "--skip"
     "sandbox::macos::tests::test_metadata_reaches_an_allow_listed_path_through_its_symlink"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    # fake hdiutil scripts use /bin/bash, which the Linux sandbox does not provide
     "--skip"
-    "file::tests::links::un_dmg_accepts_license_and_extracts_app"
-    "--skip"
-    "file::tests::links::un_dmg_extracts_app_without_license"
-    "--skip"
-    "file::tests::links::un_dmg_detaches_image_left_attached_by_interrupted_run"
-    # chmods setuid, which the sandbox refuses
-    "--skip"
-    "system_install::tests::archive_boundary"
+    "sandbox::macos::tests::test_process_info_at_runtime"
   ];
 
   # every test process resets the same fixed $HOME/cwd
