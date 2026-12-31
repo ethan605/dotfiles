@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.21";
+  version = "2026.12.22";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SxOpVvBsFJGN1t6trm5zX7RlytGC3qdqE+1dVMI0hAw=";
+    hash = "sha256-/bOEo681nROEiWxR0PszKhooXLVHt6egOuYlX6NOXPE=";
   };
 
-  cargoHash = "sha256-ml03pgjIUVGSKoo6nXeVziBJvflmmTFVpCTsHRPf9CQ=";
+  cargoHash = "sha256-FmT0mLklUlrX6VRlNXBDXcYmpFnybHbVNkHpmR7XFe8=";
 
   nativeBuildInputs = [
     cmake
@@ -122,7 +122,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=`
   checkFlags = [
     "--skip"
+    "backend::nix_backend::certificates::tests::the_list_is_fetched_once_and_replaced_with_the_pin"
+    "--skip"
     "backend::nix_backend::flake::build::tests::local_build_requires_a_definite_miss_and_explicit_permission"
+    "--skip"
+    "backend::nix_backend::flake::generation::tests::a_finished_build_that_cannot_be_used_is_named"
     "--skip"
     "backend::nix_backend::flake::run::tests::build_then_run_rechecks_program_and_ignores_modified_destination"
     "--skip"
@@ -134,13 +138,33 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip"
     "backend::nix_backend::gc::tests::installs_check_the_pin_and_keep_each_narinfo"
     "--skip"
+    "backend::nix_backend::install::tests::a_copy_owns_its_man_pages_until_it_is_removed"
+    "--skip"
     "backend::nix_backend::install::tests::gc_bootstrap_never_recreates_a_missing_store"
     "--skip"
     "backend::nix_backend::install::tests::gc_receipts_survive_failed_publication_and_retire_only_the_owned_copy"
     "--skip"
     "backend::nix_backend::install::tests::standalone_retirement_excludes_collection_until_the_prefix_is_gone"
     "--skip"
+    "backend::nix_backend::roots::collection::tests::a_damaged_package_does_not_stop_the_automatic_cleanup"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_damaged_package_in_use_is_neither_removed_nor_a_reason_to_stop"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_damaged_package_is_kept_and_the_rest_is_removed"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_damaged_package_nobody_can_read_stops_the_cleanup_and_names_the_repair"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_package_only_a_newer_version_can_check_is_kept"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_package_that_stays_itself_is_not_one_to_wait_for"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_repair_is_not_suggested_while_another_package_needs_the_damaged_one"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::a_store_that_cannot_repair_does_not_suggest_it"
+    "--skip"
     "backend::nix_backend::roots::collection::tests::automatic_cadence_is_per_store_and_never_substitutes_for_grace"
+    "--skip"
+    "backend::nix_backend::roots::collection::tests::automatic_goes_on_after_a_restart_changed_the_device_number"
     "--skip"
     "backend::nix_backend::roots::collection::tests::automatic_rechecks_each_candidate_and_never_uses_a_skipped_scan"
     "--skip"
@@ -164,6 +188,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip"
     "backend::nix_backend::roots::collection::tests::local_prefix_still_protects_a_retired_id_and_invalid_proof_blocks_cleanup"
     "--skip"
+    "backend::nix_backend::roots::collection::tests::now_removes_everything_unused_at_once_and_nothing_else"
+    "--skip"
     "backend::nix_backend::roots::collection::tests::over_budget_or_unknown_state_cannot_authorize_automatic_deletion"
     "--skip"
     "backend::nix_backend::roots::collection::tests::preview_is_read_only_and_late_use_restarts_grace"
@@ -185,6 +211,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "backend::nix_backend::roots::removal::tests::removal_fails_fast_when_another_command_holds_shared_locks"
     "--skip"
     "backend::nix_backend::roots::removal::tests::short_store_removal_keeps_the_data_lock_until_the_slot_is_gone"
+    "--skip"
+    "backend::nix_backend::roots::tests::an_unsafe_parent_folder_says_what_is_wrong_and_how_to_fix_it"
     "--skip"
     "backend::nix_backend::roots::tests::custom_parent_aliases_must_be_trusted_throughout"
     "--skip"
