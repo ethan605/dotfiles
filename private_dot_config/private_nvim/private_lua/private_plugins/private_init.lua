@@ -40,7 +40,7 @@ local plugins = {
   -- Plugins with minimal configs
   "OXY2DEV/helpview.nvim",
   "darfink/vim-plist",
-  "mg979/vim-visual-multi",
+  -- "mg979/vim-visual-multi",
   "vifm/vifm.vim",
   "yochem/jq-playground.nvim",
 

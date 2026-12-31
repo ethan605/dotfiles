@@ -57,6 +57,5 @@
   "vifm.vim": { "branch": "master", "commit": "8e47c05bf76c699a3fc22ae26963478ce9db94c1" },
   "vim-plist": { "branch": "master", "commit": "aa781a387c70a9ea30cbce8da988e19693f5aaec" },
   "vim-snazzy": { "branch": "master", "commit": "d979964b4dc0d6860f0803696c348c5a912afb9e" },
-  "vim-visual-multi": { "branch": "master", "commit": "d8e526ddda854aae182f6c8a0bb99a5658ec2e12" },
   "xml2lua": { "branch": "master", "commit": "d827794ac07c8d4f94f28884ea55caeb778c26f4" }
 }
