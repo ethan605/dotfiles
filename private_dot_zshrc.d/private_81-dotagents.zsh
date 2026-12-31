@@ -9,12 +9,12 @@ dbnc() {
   if [[ $# > 0 ]]; then
     dcompose build --no-cache "$@"
   else
-    dcompose config | yq | jq -r '.services | keys[]' | fzf --multi | xargs docker compose --env-file=versions.env build --no-cache
+    dcompose build --no-cache $(dcompose config | yq | jq -r '.services | keys[]' | fzf --multi)
   fi
 }
 
 dpull() {
-  parallel docker pull ::: ubuntu:{rolling,24.04} alpine:{edge,3.24}
+  parallel docker pull ::: ubuntu:{rolling,24.04} alpine:{edge,3.25}
 }
 
 dwd() {
