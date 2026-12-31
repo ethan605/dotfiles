@@ -20,11 +20,9 @@ vim.lsp.config.pyright = require("lsp.pyright")
 vim.lsp.config.pytest_lsp = require("lsp.pytest_lsp")
 vim.lsp.config.ruff = require("lsp.ruff")
 vim.lsp.config.rust_analyzer = require("lsp.rust_analyzer")
-vim.lsp.config.solargraph = require("lsp.solargraph")
 vim.lsp.config.sqls = require("lsp.sqls")
 vim.lsp.config.tailwindcss = require("lsp.tailwindcss")
 vim.lsp.config.terraformls = require("lsp.terraformls")
--- vim.lsp.config.tsls = require("lsp.tsls")
 vim.lsp.config.vtsls = require("lsp.vtsls")
 vim.lsp.config.vimls = require("lsp.vimls")
 vim.lsp.config.yamlls = require("lsp.yamlls")
@@ -32,7 +30,9 @@ vim.lsp.config.yamlls = require("lsp.yamlls")
 -- vim.lsp.config.harper = require("lsp.harper")
 -- vim.lsp.config.postgres_lsp = require("lsp.postgres_lsp") -- @TODO: revisit later when it's more mature
 -- vim.lsp.config.pyrefly = require("lsp.pyrefly") -- @TODO: revisit later when it's more stable
+-- vim.lsp.config.solargraph = require("lsp.solargraph") -- @TODO deprecate
 -- vim.lsp.config.sqruff = require("lsp.sqruff") -- @TODO revisit later
+-- vim.lsp.config.tsls = require("lsp.tsls") -- TODO deprecate
 
 vim.lsp.enable({
   "basedpyright",
@@ -54,11 +54,8 @@ vim.lsp.enable({
   "pytest_lsp",
   "ruff",
   "rust_analyzer",
-  "solargraph",
-  -- "sqls", -- temp
   "tailwindcss",
   "terraformls",
-  -- "tsls",
   "vtsls",
   "vimls",
   "yamlls",
@@ -67,7 +64,10 @@ vim.lsp.enable({
   -- "postgres_lsp", -- not mature enough
   -- "pyrefly", -- not stable enough
   -- "pyright",
+  -- "solargraph",
+  -- "sqls", -- temp
   -- "sqruff", -- need fine tunes
+  -- "tsls",
 })
 
 vim.diagnostic.config({

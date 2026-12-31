@@ -7,7 +7,6 @@ return {
     "pandoc",
     "plaintex",
     "tex",
-    "latex",
   },
   settings = {
     ltex = {
